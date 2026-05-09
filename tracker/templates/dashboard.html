@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 class="mb-4">Expense Dashboard</h2>
+
+<div class="alert alert-primary">
+    <h4>Total Expense: ₹{{ total }}</h4>
+</div>
+
+<div class="row">
+
+{% for expense in expenses %}
+
+<div class="col-md-4">
+
+    <div class="card shadow-sm mb-4">
+
+        <div class="card-body">
+
+            <h4>{{ expense.description }}</h4>
+
+            <p><strong>Amount:</strong> ₹{{ expense.amount }}</p>
+
+            <p><strong>Category:</strong> {{ expense.category }}</p>
+
+            <p><strong>Date:</strong> {{ expense.date }}</p>
+
+            <a href="/edit/{{ expense.id }}/" class="btn btn-warning btn-sm">
+                Edit
+            </a>
+
+            <a href="/delete/{{ expense.id }}/" class="btn btn-danger btn-sm">
+                Delete
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% empty %}
+
+<p>No expenses available.</p>
+
+{% endfor %}
+
+</div>
+
+{% endblock %}
